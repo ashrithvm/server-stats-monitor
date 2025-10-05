@@ -27,12 +27,12 @@ help:
 # Build the Docker image
 build:
 	@echo "Building Docker image..."
-	docker-compose -f $(COMPOSE_FILE) build
+	docker compose -f $(COMPOSE_FILE) build
 
 # Start the container
 up:
 	@echo "Starting container..."
-	docker-compose -f $(COMPOSE_FILE) up -d
+	docker compose -f $(COMPOSE_FILE) up -d
 	@echo "Waiting for SSH to be ready..."
 	@sleep 3
 	@echo "Container is ready!"
@@ -42,7 +42,7 @@ up:
 # Stop the container
 down:
 	@echo "Stopping container..."
-	docker-compose -f $(COMPOSE_FILE) down
+	docker compose -f $(COMPOSE_FILE) down
 
 # Restart the container
 restart: down up
@@ -71,7 +71,7 @@ test:
 
 # View container logs
 logs:
-	docker-compose -f $(COMPOSE_FILE) logs -f
+	docker compose -f $(COMPOSE_FILE) logs -f
 
 # Check container status
 status:
@@ -81,7 +81,9 @@ status:
 # Clean up all resources
 clean:
 	@echo "Cleaning up all resources..."
-	docker-compose -f $(COMPOSE_FILE) down -v
+	docker compose -f $(COMPOSE_FILE) down -v
+	@echo "Removing Docker image..."
+	-docker rmi $(CONTAINER_NAME)
 	@echo "Removing dangling images..."
 	docker image prune -f
 	@echo "Cleanup complete!"
