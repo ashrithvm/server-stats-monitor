@@ -1,0 +1,23 @@
+# .gitignore
+# Docker
+.dockerignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# SSH keys (if you add key-based auth later)
+*.pem
+*.key
+id_rsa*
