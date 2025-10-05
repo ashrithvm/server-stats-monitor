@@ -1,0 +1,22 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  server-stats:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: server-stats-container
+    ports:
+      - "2222:22"
+    hostname: stats-server
+    restart: unless-stopped
+    # Optional: Add resource limits to test monitoring
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '1'
+          memory: 512M
